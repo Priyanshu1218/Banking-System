@@ -1,0 +1,69 @@
+#include<iostream>
+using namespace std;
+
+class Customer{
+  private:
+  string name;
+  int account_number;
+  double balance;
+  int age=0;
+  int atm_pin;
+  public:
+  Customer(string name,int account_number,double balance,int age,int atm_pin){
+      this->name=name;
+      this->account_number=account_number;
+      this->balance=balance;
+      this->age=age;
+        this->atm_pin = atm_pin;
+  }
+  void deposit(double amount){
+      if(amount>0){
+          balance+= amount;
+          cout<<"Deposit Amount: "<<amount<<endl;
+      }
+      else{
+          cout<<"Insufficient balance!"<<endl;
+      }
+  }
+  void withdraw(double amount, int pin){
+        if(pin != atm_pin){
+            cout << "Wrong ATM PIN! withdraw Unsuccessful" << endl;
+            return;
+        }
+
+        if(amount > 0 && balance >= amount){
+            balance -= amount;
+            cout << "Withdraw Successful: " << amount << endl;
+        }
+        else{
+            cout << "Insufficient Balance!" << endl;
+        }
+    }
+
+  void updateAge(int age){
+        if(age >= 0 && age <= 100){
+            this->age = age;
+            cout << "Age Updated Successfully!" << endl;
+        }
+        else{
+            cout << "Age is Invalid!" << endl;
+        }
+    }
+  void display(){
+      cout<<"Name: "<<name<<endl<<"Accout No.:"<<account_number<<endl<<"balance:"<<balance<<endl<<"Age : "<<age<<endl;
+  }
+};
+
+int main(){
+    Customer C("Anmol",20124512,1000,25,1234);
+
+     C.deposit(4000);
+     C.withdraw(1000,1237);
+         C.display();
+         cout<<endl<<endl;
+     Customer C1("Priyanshu Dubey",312545488,20000,20,4321);
+      C1.deposit(5000);
+     C1.withdraw(6999.25,4321);
+     C1.display();
+    return 0;
+}
